@@ -43,7 +43,7 @@ The daemon auto-detects the connected Trimui variant and starts polling.
 
 ## Configuration
 - `BRICK_ACTIVE_LOW=0` forces Brick buttons to be treated as active-high (defaults to active-low).
-- Joystick calibration lookup checks the first available file in this order: `/etc/trimui/joypad*.config`, `/userdata/system/joypad*.config` (Batocera), then `/mnt/UDISK/joypad*.config` (stock BSP). The concrete filenames are `joypad.config` for the left stick and `joypad_right.config` for the right stick. Override the paths with `TRIMUI_JOYPAD_CONFIG` and `TRIMUI_JOYPAD_RIGHT_CONFIG`. Each file uses `x_min`, `x_max`, `y_min`, `y_max`, `x_zero`, `y_zero`, and a normalized `deadzone` (for example `0.10`). Missing files retain the learned calibration fallback.
+- Joystick calibration lookup checks the first available file in this order: `/etc/trimui/joypad*.config`, `/userdata/system/joypad*.config` (Batocera), then `/mnt/UDISK/joypad*.config` (stock BSP). The concrete filenames are `joypad.config` for the left stick and `joypad_right.config` for the right stick. Override the paths with `TRIMUI_JOYPAD_CONFIG` and `TRIMUI_JOYPAD_RIGHT_CONFIG`. Each file uses `x_min`, `x_max`, `y_min`, `y_max`, `x_zero`, `y_zero`, and a normalized `deadzone` (for example `0.10`). `deadzone` is optional and defaults to `0.10` when the file does not set it (stock A133 files only have the six range keys). Missing files retain the learned calibration fallback.
 - Rumble uses GPIO 227 on the A133 backend and the PWM-vibrator backend on Smart Pro S.
 
 ## Repo layout

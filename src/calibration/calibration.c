@@ -45,6 +45,9 @@
 #define PARK_REQUIRED    60      // ~1s at 60Hz
 #define PARK_ALPHA       0.06    // how fast center moves once parked (0.01..0.05)
 
+// Used when a joypad.config has no deadzone key (stock A133 files only carry the ranges)
+#define UPSTREAM_DEADZONE_DEFAULT 0.10
+
 static double clampd(double v, double lo, double hi)
 {
     if (!isfinite(v)) return lo;
@@ -163,8 +166,10 @@ int cal_load_config(const char *path, struct axis_state *x, struct axis_state *y
     }
     fclose(fp);
 
+    if (!cfg.seen_deadzone) cfg.deadzone = UPSTREAM_DEADZONE_DEFAULT;
+
     bool complete = cfg.seen_x_min && cfg.seen_x_max && cfg.seen_y_min && cfg.seen_y_max &&
-                    cfg.seen_x_zero && cfg.seen_y_zero && cfg.seen_deadzone;
+                    cfg.seen_x_zero && cfg.seen_y_zero;
     bool valid = complete && cfg.deadzone >= 0.0 && cfg.deadzone < 1.0 &&
                  valid_upstream_axis(cfg.x_min, cfg.x_max, cfg.x_zero) &&
                  valid_upstream_axis(cfg.y_min, cfg.y_max, cfg.y_zero);
